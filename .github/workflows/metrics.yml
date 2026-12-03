@@ -6,6 +6,8 @@ on:
 jobs:
   github-metrics:
     runs-on: ubuntu-latest
+    concurrency:
+      group: metrics-${{ github.ref }}
     environment:
       name: production
     permissions:
@@ -18,6 +20,7 @@ jobs:
           user: DTaa2105ta
           template: classic
           filename: svg/metrics.column-1.svg
+          output_action: none
           base: header, activity, community, repositories, metadata
           config_timezone: Asia/Ho_Chi_Minh
           commits_authoring: DTaa2105ta
@@ -28,6 +31,7 @@ jobs:
           user: DTaa2105ta
           template: classic
           filename: svg/metrics.column-2.svg
+          output_action: none
           base: ""
           config_timezone: Asia/Ho_Chi_Minh
           plugin_isocalendar: yes
@@ -41,6 +45,7 @@ jobs:
           user: DTaa2105ta
           template: classic
           filename: svg/metrics.languages.svg
+          output_action: none
           base: ""
           config_timezone: Asia/Ho_Chi_Minh
           plugin_languages: yes
@@ -48,3 +53,41 @@ jobs:
           plugin_languages_details: lines, bytes-size
           plugin_languages_limit: 8
           plugin_languages_sections: most-used
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+      - name: Publish metrics and refresh README image URLs
+        shell: bash
+        run: |
+          metric_files=(
+            svg/metrics.column-1.svg
+            svg/metrics.column-2.svg
+            svg/metrics.languages.svg
+          )
+          for metric_file in "${metric_files[@]}"; do
+            test -s "/metrics_renders/$metric_file"
+            install -m 0644 "/metrics_renders/$metric_file" "$metric_file"
+          done
+
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "${metric_files[@]}"
+          if ! git diff --cached --quiet; then
+            git commit -m 'Update generated metrics'
+          fi
+
+          metrics_commit=$(git log -1 --format=%H -- "${metric_files[@]}")
+          raw_base="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$metrics_commit"
+          # Pin the URLs to the commit that contains the SVGs so each version has its own cache key.
+          previous_base='(\./|https://raw\.githubusercontent\.com/[^/]+/[^/]+/[0-9a-f]{40}/)'
+          for metric_file in "${metric_files[@]}"; do
+            escaped_path=${metric_file//./\\.}
+            sed -i -E "s@src=\"$previous_base$escaped_path\"@src=\"$raw_base/$metric_file\"@g" README.md
+          done
+
+          git add -- README.md
+          if ! git diff --cached --quiet; then
+            git commit -m 'Refresh README metrics image URLs'
+          fi
+          git push origin "HEAD:$GITHUB_REF"
