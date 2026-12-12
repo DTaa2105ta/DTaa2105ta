@@ -2,15 +2,15 @@
   <table>
     <tr>
       <td width="50%" align="center" valign="top">
-        <img src="https://raw.githubusercontent.com/DTaa2105ta/DTaa2105ta/c30f16a40002a5badf2b12ab898db251f8da15e7/svg/metrics.column-1.svg" alt="Metrics column 1" width="100%" />
+        <img src="https://raw.githubusercontent.com/DTaa2105ta/DTaa2105ta/514946a39288d1cffc5d243a1d2726c2e32e06ef/svg/metrics.column-1.svg" alt="Metrics column 1" width="100%" />
       </td>
       <td width="50%" align="center" valign="top">
-        <img src="https://raw.githubusercontent.com/DTaa2105ta/DTaa2105ta/c30f16a40002a5badf2b12ab898db251f8da15e7/svg/metrics.column-2.svg" alt="Metrics column 2" width="100%" />
+        <img src="https://raw.githubusercontent.com/DTaa2105ta/DTaa2105ta/514946a39288d1cffc5d243a1d2726c2e32e06ef/svg/metrics.column-2.svg" alt="Metrics column 2" width="100%" />
       </td>
     </tr>
     <tr>
       <td colspan="2" align="center">
-        <img src="https://raw.githubusercontent.com/DTaa2105ta/DTaa2105ta/c30f16a40002a5badf2b12ab898db251f8da15e7/svg/metrics.languages.svg" alt="Most used languages" width="50%" />
+        <img src="https://raw.githubusercontent.com/DTaa2105ta/DTaa2105ta/514946a39288d1cffc5d243a1d2726c2e32e06ef/svg/metrics.languages.svg" alt="Most used languages" width="50%" />
       </td>
     </tr>
   </table>
